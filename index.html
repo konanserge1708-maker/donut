@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donut - Délicieux Donuts Artisanaux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-classic">
+
+    <!-- Particles canvas (sprinkles falling) -->
+    <canvas id="sprinkles"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-cookie-bite"></i>
+                <span>Donut</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+            <a href="#contact" class="btn-contact">Contact</a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">
+                    <i class="fas fa-star"></i>
+                    Donut #1 en France
+                </span>
+                <h1 class="hero-title">
+                    <span class="line1" id="donutName">Classic</span>
+                    <span class="line2">Glazed Donut</span>
+                </h1>
+                <p class="hero-description" id="donutDesc">
+                    Glaçage vanille classique avec sprinkles arc-en-ciel pour une explosion 
+                    de couleurs et de saveurs à chaque bouchée.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">
+                        Order Now
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#menu" class="btn btn-outline">View Menu</a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <span class="meta-value" id="donutPrice">3.50€</span>
+                        <span class="meta-label">Prix</span>
+                    </div>
+                    <div class="meta-divider"></div>
+                    <div class="meta-item">
+                        <span class="meta-value">
+                            <i class="fas fa-star"></i> 4.9
+                        </span>
+                        <span class="meta-label">Note</span>
+                    </div>
+                    <div class="meta-divider"></div>
+                    <div class="meta-item">
+                        <span class="meta-value">15min</span>
+                        <span class="meta-label">Livraison</span>
+                    </div>
+                </div>
+
+                <div class="donut-thumbnails">
+                    <div class="thumb active" data-theme="theme-classic" data-donut="0">
+                        <img src="images/1.png" alt="Classic Glazed">
+                    </div>
+                    <div class="thumb" data-theme="theme-pink" data-donut="1">
+                        <img src="images/2.png" alt="Sweet Pastel">
+                    </div>
+                    <div class="thumb" data-theme="theme-yellow" data-donut="2">
+                        <img src="images/3.png" alt="Honey Sunshine">
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="donut-wrapper">
+                    <div class="donut-glow"></div>
+                    <div class="donut-ring"></div>
+                    <img src="images/1.png" alt="Main Donut" class="main-donut" id="mainDonut">
+
+                    <div class="floating-item item-1"><i class="fas fa-heart"></i></div>
+                    <div class="floating-item item-2"><i class="fas fa-star"></i></div>
+                    <div class="floating-item item-3"><i class="fas fa-leaf"></i></div>
+                    <div class="floating-item item-4"><i class="fas fa-cookie"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="mouse"><div class="wheel"></div></div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-header">
+            <span class="subtitle">Notre Sélection</span>
+            <h2>Nos Donuts Signature</h2>
+            <p>Trois créations artisanales uniques, préparées chaque matin avec passion</p>
+        </div>
+        <div class="menu-grid">
+
+            <div class="menu-card" data-theme="theme-classic">
+                <div class="card-image">
+                    <div class="card-bg"></div>
+                    <img src="images/1.png" alt="Classic Glazed">
+                    <span class="badge">Best Seller</span>
+                </div>
+                <div class="card-info">
+                    <h3>Classic Glazed</h3>
+                    <p>Glaçage vanille avec sprinkles arc-en-ciel</p>
+                    <div class="card-footer">
+                        <span class="price">3.50€</span>
+                        <button class="btn-add"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-theme="theme-pink">
+                <div class="card-image">
+                    <div class="card-bg"></div>
+                    <img src="images/2.png" alt="Sweet Pastel">
+                    <span class="badge new">Nouveau</span>
+                </div>
+                <div class="card-info">
+                    <h3>Sweet Pastel</h3>
+                    <p>Glaçage blanc avec sprinkles pastel rose</p>
+                    <div class="card-footer">
+                        <span class="price">3.80€</span>
+                        <button class="btn-add"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-theme="theme-yellow">
+                <div class="card-image">
+                    <div class="card-bg"></div>
+                    <img src="images/3.png" alt="Honey Sunshine">
+                    <span class="badge">Populaire</span>
+                </div>
+                <div class="card-info">
+                    <h3>Honey Sunshine</h3>
+                    <p>Glaçage miel avec pépites de chocolat</p>
+                    <div class="card-footer">
+                        <span class="price">3.90€</span>
+                        <button class="btn-add"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story" id="story">
+        <div class="story-container">
+            <div class="story-image">
+                <div class="story-donut-1">
+                    <img src="images/1.png" alt="Donut">
+                </div>
+                <div class="story-donut-2">
+                    <img src="images/2.png" alt="Donut">
+                </div>
+                <div class="story-donut-3">
+                    <img src="images/3.png" alt="Donut">
+                </div>
+                <div class="experience-badge">
+                    <span class="number">15+</span>
+                    <span class="text">Années d'expérience</span>
+                </div>
+            </div>
+            <div class="story-content">
+                <span class="subtitle">Notre Histoire</span>
+                <h2>L'art du donut artisanal depuis 2010</h2>
+                <p>
+                    Chez Donut, nous croyons que chaque donut est une œuvre d'art. 
+                    Nos pâtissiers passionnés sélectionnent les meilleurs ingrédients 
+                    pour vous offrir une expérience gustative unique.
+                </p>
+                <div class="story-features">
+                    <div class="feature">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <h4>Ingrédients Bio</h4>
+                            <p>100% naturels et de qualité</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h4>Fait avec amour</h4>
+                            <p>Chaque jour, frais du four</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <h4>Récompensés</h4>
+                            <p>Meilleur donut 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="section-header">
+            <span class="subtitle">Témoignages</span>
+            <h2>Ce que nos clients disent</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Les meilleurs donuts que j'ai jamais mangés ! Le Classic Glazed est absolument divin."</p>
+                <div class="reviewer">
+                    <img src="https://i.pravatar.cc/100?img=47" alt="Marie L.">
+                    <div>
+                        <h4>Marie Laurent</h4>
+                        <span>Cliente fidèle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Une explosion de saveurs ! La présentation est magnifique et le goût encore meilleur."</p>
+                <div class="reviewer">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Thomas D.">
+                    <div>
+                        <h4>Thomas Dubois</h4>
+                        <span>Food blogger</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Mon adresse préférée pour les douceurs. Service impeccable et donuts à tomber !"</p>
+                <div class="reviewer">
+                    <img src="https://i.pravatar.cc/100?img=23" alt="Sophie M.">
+                    <div>
+                        <h4>Sophie Moreau</h4>
+                        <span>Influenceuse</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo">
+                    <i class="fas fa-cookie-bite"></i>
+                    <span>Donut</span>
+                </a>
+                <p>L'art du donut artisanal pour ravir vos papilles depuis 2010.</p>
+                <div class="social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#">Classic Glazed</a></li>
+                    <li><a href="#">Sweet Pastel</a></li>
+                    <li><a href="#">Honey Sunshine</a></li>
+                    <li><a href="#">Boissons</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Rue des Donuts, Paris</li>
+                    <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope"></i> hello@donut.fr</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Recevez nos offres exclusives</p>
+                <form class="newsletter" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !');">
+                    <input type="email" placeholder="Votre email" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Donut. Tous droits réservés. Fait avec <i class="fas fa-heart"></i> à Paris.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
